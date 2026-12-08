@@ -4,7 +4,7 @@
 >
     <div class="slide-list-item-container">
         <div class="slide-list-item-content" data-swiper-parallax="-300">
-            <p class="slide-list-item-text slider-text">{!! nl2br($slide->body) !!}</p>
+            <p class="slide-list-item-text slider-text">{!! nl2br(e($slide->body)) !!}</p>
             <a
                 class="slide-list-item-button"
                 href="{{ $slide->slideLink() }}"
