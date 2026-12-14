@@ -15,16 +15,15 @@
 
         <template #columns="{ sortArray }">
             <item-list-column-header
+                name="checkbox"
+                v-if="$can('update slides')||$can('delete slides')"
+            ></item-list-column-header>
+            <item-list-column-header
                 name="position"
                 sortable
                 :sort-array="sortArray"
                 :label="$t('Order')"
             ></item-list-column-header>
-            <item-list-column-header
-                name="checkbox"
-                v-if="$can('update slides')||$can('delete slides')"
-            ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update slides')"></item-list-column-header>
             <item-list-column-header
                 name="status_translated"
                 sortable
@@ -40,14 +39,7 @@
             ></item-list-column-header>
         </template>
 
-        <template #table-row="{ model, checkedModels, loading, sortArray }">
-            <td
-                class="drag-handle fg-secondary"
-                v-if="$can('update slides')"
-                :style="{ cursor: sortArray[0] === 'position' ? 'grab' : 'default' }"
-            >
-                <i :class="['icon-grip-vertical', { 'opacity-50': sortArray[0] !== 'position' }]"></i>
-            </td>
+        <template #table-row="{ model, checkedModels, loading }">
             <td class="checkbox" v-if="$can('update slides')||$can('delete slides')">
                 <item-list-checkbox
                     :model="model"
@@ -55,14 +47,24 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update slides')">
-                <item-list-edit-button :url="'/admin/slides/' + model.id + '/edit'"></item-list-edit-button>
+            <td class="drag-handle" v-if="$can('update slides')">
+                <i class="icon-grip-vertical"></i>
             </td>
             <td>
                 <item-list-status-button :model="model"></item-list-status-button>
             </td>
-            <td><img v-if="model.image_id" :src="model.thumb" alt="" height="27" /></td>
-            <td>@{{ model.body_translated }}</td>
+            <td>
+                <item-list-edit-link :url="'/admin/slides/' + model.id + '/edit'" :enabled="$can('update slides')"
+                    ><img v-if="model.image_id" :src="model.thumb" alt="" height="27"
+                /></item-list-edit-link>
+            </td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/slides/' + model.id + '/edit'"
+                    :enabled="$can('update slides')"
+                    :label="model.body_translated"
+                ></item-list-edit-link>
+            </td>
         </template>
     </item-list>
 </x-core::layouts.admin>
